@@ -35,3 +35,21 @@ Transfer-Encoding: chunked
 {"level":30,"time":"2026-12-30T19:49:02.185Z","service":"web","correlationId":"exam-FA23-BCS-036-down","method":"GET","path":"/api/health","msg":"request received"}
 {"level":50,"time":"2026-12-30T19:49:02.197Z","service":"web","correlationId":"exam-FA23-BCS-036-down","err":{"type":"TypeError","message":"fetch failed: ","stack":"TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.proce
 {"level":30,"time":"2026-12-30T19:49:02.198Z","service":"web","correlationId":"exam-FA23-BCS-036-down","api":"down","msg":"health check completed"}
+
+==================================================================
+Live deployment (Vercel)
+
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-036" https://campus-study-rooms.vercel.app/api/health
+HTTP/1.1 200 OK
+Content-Type: application/json
+Date: Wed, 30 Dec 2026 20:28:43 GMT
+X-Correlation-Id: exam-FA23-BCS-036
+{"status":"ok","uptime":128,"timestamp":"2026-12-30T20:28:43.643Z","dependencies":{"api":"up"}}
+
+Runtime log lines from Vercel for this ID (site, then API):
+{"level":30,"time":"2026-12-30T20:27:40.029Z","service":"web","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-30T20:27:40.251Z","service":"web","correlationId":"exam-FA23-BCS-036","api":"up","msg":"health check completed"}
+{"level":30,"time":"2026-12-30T20:28:43.454Z","service":"web","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-30T20:28:43.642Z","service":"web","correlationId":"exam-FA23-BCS-036","api":"up","msg":"health check completed"}
+{"time":"2026-12-30T20:27:40.247Z","service":"booking-api","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/v1/resources?limit=1","status":200,"durationMs":1}
+{"time":"2026-12-30T20:28:43.636Z","service":"booking-api","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/v1/resources?limit=1","status":200,"durationMs":0}

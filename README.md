@@ -4,6 +4,12 @@ CSC337 Advanced Web Technologies, lab final term exam.
 **Iqra Hayder, FA23-BCS-036.** Campus Resource Booking Service, variant 2: study rooms (A), bookings (B),
 and `409` when a time slot overlaps.
 
+## Live
+
+- Site: https://campus-study-rooms.vercel.app
+- Health check: https://campus-study-rooms.vercel.app/api/health
+- Booking API: https://campus-study-rooms-api.vercel.app/api/v1/resources
+
 ## What is in the repository
 
 | Folder | Contents |

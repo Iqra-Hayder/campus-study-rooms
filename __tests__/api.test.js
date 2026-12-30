@@ -140,3 +140,19 @@ test("only staff can list every booking", async () => {
   assert.equal(res.status, 200);
   assert.ok(res.body.data.length > 0);
 });
+
+test("the Vercel entry point restores the path the rewrite passes in", async () => {
+  const quiet = jest.spyOn(console, "log").mockImplementation(() => {});
+  const hosted = http.createServer(require("../api-service/api/index"));
+  await new Promise((done) => hosted.listen(0, done));
+  const url = `http://127.0.0.1:${hosted.address().port}/api/index?__path=api/v1/resources&limit=2`;
+
+  try {
+    const res = await fetch(url);
+    expect(res.status).toBe(200);
+    expect((await res.json()).data).toHaveLength(2);
+  } finally {
+    hosted.close();
+    quiet.mockRestore();
+  }
+});
