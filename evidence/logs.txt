@@ -1,0 +1,37 @@
+Correlation ID evidence, Iqra Hayder (FA23-BCS-036)
+
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-036" http://localhost:3000/api/health
+HTTP/1.1 200 OK
+x-correlation-id: exam-FA23-BCS-036
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 30 Dec 2026 19:49:00 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"ok","uptime":16,"timestamp":"2026-12-30T19:49:00.380Z","dependencies":{"api":"up"}}
+
+Server log lines for that request (web = Next.js with pino, booking-api = the API it calls):
+{"level":30,"time":"2026-12-30T19:49:00.366Z","service":"web","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/health","msg":"request received"}
+{"level":30,"time":"2026-12-30T19:49:00.380Z","service":"web","correlationId":"exam-FA23-BCS-036","api":"up","msg":"health check completed"}
+{"time":"2026-12-30T19:49:00.374Z","service":"booking-api","correlationId":"exam-FA23-BCS-036","method":"GET","path":"/api/v1/resources?limit=1","status":200,"durationMs":0}
+
+Same check with the booking API stopped (health must answer 503):
+$ curl -i -H "x-correlation-id: exam-FA23-BCS-036-down" http://localhost:3000/api/health
+HTTP/1.1 503 Service Unavailable
+x-correlation-id: exam-FA23-BCS-036-down
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+cache-control: no-store
+content-type: application/json
+Date: Wed, 30 Dec 2026 19:49:02 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"status":"degraded","uptime":17,"timestamp":"2026-12-30T19:49:02.198Z","dependencies":{"api":"down"}}
+
+{"level":30,"time":"2026-12-30T19:49:02.185Z","service":"web","correlationId":"exam-FA23-BCS-036-down","method":"GET","path":"/api/health","msg":"request received"}
+{"level":50,"time":"2026-12-30T19:49:02.197Z","service":"web","correlationId":"exam-FA23-BCS-036-down","err":{"type":"TypeError","message":"fetch failed: ","stack":"TypeError: fetch failed\n    at node:internal/deps/undici/undici:13510:13\n    at process.proce
+{"level":30,"time":"2026-12-30T19:49:02.198Z","service":"web","correlationId":"exam-FA23-BCS-036-down","api":"down","msg":"health check completed"}
